@@ -1,0 +1,9 @@
+[commander-bh]
+claude.boozang.com ansible_ssh_user=ubuntu
+
+[commander-bh:vars]
+ansible_python_interpreter=/usr/bin/python3
+node_env=production
+domain_name=claude.boozang.com
+host_dns_name=claude.boozang.com
+server_name=claude.boozang.com

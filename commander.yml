@@ -1,0 +1,9 @@
+---
+- name: Deploy BZ Commander on Ubuntu 22.04
+  hosts: commander-bh
+  become: yes
+  roles:
+    - setup
+    - nodejs
+    - github
+    - commander

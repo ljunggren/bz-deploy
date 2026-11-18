@@ -1,0 +1,63 @@
+- name: Create commander directory
+  file:
+    path: /var/www/bz-commander
+    state: directory
+    owner: ubuntu
+    group: ubuntu
+    mode: '0755'
+
+- name: Clone bz-commander
+  tags: deploy
+  git:
+    repo: ssh://git@github.com/ljunggren/bz-commander
+    dest: /var/www/bz-commander
+    accept_hostkey: yes
+    force: yes
+    version: master
+    key_file: /home/ubuntu/.ssh/id_github
+  become_user: ubuntu
+
+- name: Install npm dependencies
+  tags: deploy
+  npm:
+    path: /var/www/bz-commander
+    state: latest
+    production: yes
+  become_user: ubuntu
+
+- name: Deploy .env file
+  tags: deploy, config
+  template:
+    src: env.j2
+    dest: /var/www/bz-commander/.env
+    owner: ubuntu
+    group: ubuntu
+    mode: '0600'
+  become_user: ubuntu
+
+- name: Install PM2 globally
+  command: npm install pm2 -g
+  tags: pm2
+
+- name: Stop commander if running
+  tags: deploy, restart
+  command: pm2 stop bz-commander
+  ignore_errors: yes
+  become_user: ubuntu
+
+- name: Start bz-commander with PM2
+  tags: deploy, restart
+  shell: pm2 start ecosystem.config.js
+  args:
+    chdir: /var/www/bz-commander
+  become_user: ubuntu
+
+- name: Save PM2 process list
+  tags: deploy, restart
+  command: pm2 save
+  become_user: ubuntu
+
+- name: Setup PM2 startup script
+  tags: deploy
+  shell: pm2 startup systemd -u ubuntu --hp /home/ubuntu | tail -1 | bash
+  ignore_errors: yes
