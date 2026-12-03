@@ -14,7 +14,10 @@ Pages, R2, KV, D1, Zone Settings and Registrar return 401/403. Write access not 
       DNS:Edit, Zone Resources: Specific zone → boozang.com) and store it with:
       `security add-generic-password -a "$USER" -s cloudflare-api-token-boozang -U -w`
       Then revoke the old token in the dashboard (it was in plaintext in `~/.bash_profile`).
-- [ ] Verify: `cf boozang ./scripts/dns-manage.sh list`
+- [x] Verify: `cf boozang ./scripts/dns-manage.sh list`
+      Done 2026-12-02: returns 34 records, exit 0. Keychain lookup and
+      token both work. Note `docs/boozang.com_records.csv` is a
+      pre-cleanup snapshot (59 records) and no longer matches the zone.
 - [x] Update the hint in `scripts/dns-manage.sh` (line 23 suggested a plaintext
       `export` in `~/.bashrc`). Done 2026-12-02: the file header, the
       missing-token error and the usage text all point at
