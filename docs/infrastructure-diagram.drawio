@@ -1,0 +1,247 @@
+<mxfile host="app.diagrams.net" modified="2026-03-21T12:00:00.000Z" agent="Claude" version="24.0.0" type="device">
+  <diagram id="infrastructure" name="Boozang Infrastructure">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="Boozang Infrastructure Diagram" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=20;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="560" y="20" width="340" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Internet / Users -->
+        <mxCell id="internet" value="Internet / Users" style="shape=cloud;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="80" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- DNS / Cloudflare -->
+        <mxCell id="dns" value="DNS / Cloudflare" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="200" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_internet_dns" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="internet" target="dns">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ========== REGION: Beauharnois (Canada) ========== -->
+        <mxCell id="region_bh" value="Beauharnois, Canada (OVH)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;verticalAlign=top;spacingTop=5;dashed=1;dashPattern=5 5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="300" width="660" height="620" as="geometry" />
+        </mxCell>
+
+        <!-- Production AI Server -->
+        <mxCell id="prod_bh" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="60" y="360" width="280" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="prod_bh_title" value="Production AI&#xa;prd1bh.boozang.com&#xa;ai.boozang.com" style="text;html=1;align=center;verticalAlign=top;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=12;fontStyle=1;fontColor=#2D7600;" vertex="1" parent="1">
+          <mxGeometry x="110" y="365" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="prod_bh_nginx" value="Nginx&#xa;(SSL/Let's Encrypt)" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="90" y="420" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="prod_bh_node" value="Node.js v24.13.0&#xa;PM2 → server.js&#xa;Port 3000" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="90" y="475" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="prod_bh_app" value="v11.0.21&#xa;/var/www/bz-dist" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=9;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="100" y="530" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_nginx_node_bh" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="prod_bh_nginx" target="prod_bh_node">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="prod_bh_env" value="NODE_ENV=production-bh" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=9;fontStyle=2;fontColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="235" y="485" width="130" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Staging Server -->
+        <mxCell id="stg_bh" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="380" y="360" width="280" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="stg_bh_title" value="Staging&#xa;stg1bh.boozang.com" style="text;html=1;align=center;verticalAlign=top;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=12;fontStyle=1;fontColor=#B09500;" vertex="1" parent="1">
+          <mxGeometry x="440" y="365" width="140" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="stg_bh_nginx" value="Nginx&#xa;(SSL/Let's Encrypt)" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="420" y="420" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="stg_bh_node" value="Node.js v24.13.0&#xa;PM2 → server.js&#xa;Port 3000" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="420" y="475" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="stg_bh_app" value="v11.0.21&#xa;/var/www/bz-dist" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=9;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="430" y="530" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_nginx_node_stg" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="stg_bh_nginx" target="stg_bh_node">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Staging Next -->
+        <mxCell id="stg_next" value="Staging Next&#xa;stgnext1bh.boozang.com" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;fontStyle=1;fontColor=#B09500;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="420" width="130" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- MongoDB BH -->
+        <mxCell id="db_bh" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="60" y="620" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="db_bh_title" value="MongoDB 8.0.17&#xa;db1bh.boozang.com" style="text;html=1;align=center;verticalAlign=top;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=12;fontStyle=1;fontColor=#AE4132;" vertex="1" parent="1">
+          <mxGeometry x="110" y="625" width="140" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="db_bh_icon" value="Serves: ai.boozang.com + staging&#xa;Auth: admin/*** (authSource=admin)&#xa;Backups: hourly (2d) + daily (30d)" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=9;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="75" y="680" width="200" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Management Server -->
+        <mxCell id="mgmt" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="380" y="620" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="mgmt_title" value="Management Server&#xa;mgmt1bh.boozang.com" style="text;html=1;align=center;verticalAlign=top;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=12;fontStyle=1;fontColor=#6C3082;" vertex="1" parent="1">
+          <mxGeometry x="410" y="625" width="160" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="mgmt_stack" value="WordPress + Nginx + PHP-FPM + MySQL&#xa;thelab.boozang.com&#xa;portfolio.boozang.com&#xa;docs.boozang.com" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=9;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="400" y="670" width="220" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Connections from DB BH -->
+        <mxCell id="edge_prod_bh_db" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;strokeColor=#b85450;" edge="1" parent="1" source="prod_bh_node" target="db_bh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_stg_bh_db" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;strokeColor=#b85450;" edge="1" parent="1" source="stg_bh_node" target="db_bh">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="485" y="600" />
+              <mxPoint x="210" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ========== REGION: Frankfurt (Germany) ========== -->
+        <mxCell id="region_fr" value="Frankfurt, Germany (OVH)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;verticalAlign=top;spacingTop=5;dashed=1;dashPattern=5 5;" vertex="1" parent="1">
+          <mxGeometry x="760" y="300" width="420" height="620" as="geometry" />
+        </mxCell>
+
+        <!-- Production EU Server -->
+        <mxCell id="prod_fr" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="810" y="360" width="280" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="prod_fr_title" value="Production EU&#xa;prd1fr.boozang.com&#xa;eu.boozang.com" style="text;html=1;align=center;verticalAlign=top;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=12;fontStyle=1;fontColor=#2D7600;" vertex="1" parent="1">
+          <mxGeometry x="870" y="365" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="prod_fr_nginx" value="Nginx&#xa;(SSL/Let's Encrypt)" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="880" y="420" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="prod_fr_node" value="Node.js v24.13.0&#xa;PM2 → server.js&#xa;Port 3000" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="880" y="475" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="prod_fr_app" value="v11.0.21&#xa;/var/www/bz-dist" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=9;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="890" y="530" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_nginx_node_fr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="prod_fr_nginx" target="prod_fr_node">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="prod_fr_env" value="NODE_ENV=production-fr" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=9;fontStyle=2;fontColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="485" width="130" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- MongoDB FR -->
+        <mxCell id="db_fr" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="810" y="620" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="db_fr_title" value="MongoDB 8.0.17&#xa;db1fr.boozang.com" style="text;html=1;align=center;verticalAlign=top;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=12;fontStyle=1;fontColor=#AE4132;" vertex="1" parent="1">
+          <mxGeometry x="870" y="625" width="140" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="db_fr_icon" value="Serves: eu.boozang.com&#xa;Auth: admin/*** (authSource=admin)&#xa;Backups: hourly (2d) + daily (30d)" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=9;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="825" y="680" width="200" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Connection from EU prod to DB FR -->
+        <mxCell id="edge_prod_fr_db" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;strokeColor=#b85450;" edge="1" parent="1" source="prod_fr_node" target="db_fr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- DNS to servers -->
+        <mxCell id="edge_dns_prod_bh" value="ai.boozang.com" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#82b366;fontColor=#82b366;fontSize=9;" edge="1" parent="1" source="dns" target="prod_bh_nginx">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="290" />
+              <mxPoint x="155" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_dns_stg" value="staging" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#d6b656;fontColor=#d6b656;fontSize=9;" edge="1" parent="1" source="dns" target="stg_bh_nginx">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="290" />
+              <mxPoint x="485" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_dns_prod_fr" value="eu.boozang.com" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#82b366;fontColor=#82b366;fontSize=9;" edge="1" parent="1" source="dns" target="prod_fr_nginx">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="290" />
+              <mxPoint x="945" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_dns_mgmt" value="*.boozang.com" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#9673a6;fontColor=#9673a6;fontSize=9;" edge="1" parent="1" source="dns" target="mgmt">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="280" />
+              <mxPoint x="720" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ========== Deployment Pipeline (bottom) ========== -->
+        <mxCell id="deploy_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F0F0;strokeColor=#AAAAAA;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="780" width="660" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="deploy_title" value="Deployment Pipeline (Ansible)" style="text;html=1;align=center;verticalAlign=top;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=12;fontStyle=1;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="440" y="785" width="200" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="deploy_flow" value="bz repo → release.sh → bz-dist repo → Ansible playbooks → servers" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;fontColor=#777777;" vertex="1" parent="1">
+          <mxGeometry x="380" y="810" width="330" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="deploy_roles" value="Roles: setup → nginx → https → nodejs → github → application" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=9;fontColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="400" y="835" width="300" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="legend_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#CCCCCC;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="300" width="180" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_title" value="Legend" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1275" y="305" width="60" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_prod" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1235" y="340" width="20" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_prod_label" value="Production" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="335" width="80" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_stg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1235" y="365" width="20" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_stg_label" value="Staging" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="360" width="60" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_db" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1235" y="390" width="20" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_db_label" value="Database" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="385" width="70" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_mgmt" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1235" y="415" width="20" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_mgmt_label" value="Management" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="410" width="90" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_nginx" value="" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1235" y="440" width="20" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_nginx_label" value="Nginx Proxy" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="435" width="80" height="25" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

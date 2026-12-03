@@ -1,0 +1,60 @@
+Type, Name, TTL, Value
+A,@,3600,54.39.184.105
+MX,@,3600,ALT1.ASPMX.L.GOOGLE.COM
+MX,@,3600,ALT2.ASPMX.L.GOOGLE.COM
+MX,@,3600,ALT3.ASPMX.L.GOOGLE.COM
+MX,@,3600,ALT4.ASPMX.L.GOOGLE.COM
+MX,@,3600,ASPMX.L.GOOGLE.COM
+NS,@,3600,dns1.iwantmyname.com
+NS,@,3600,dns2.iwantmyname.com
+NS,@,3600,dns3.iwantmyname.com
+SOA,@,28800,dns1.iwantmyname.com info.12idn.com 2026032661 86400 7200 3600000 28800
+TXT,@,3600,google-site-verification=W0-E9Ddvtjhaa84UT0tzAGCgxaN9a_bMuVAiJfC6Jkc
+TXT,@,3600,v=spf1 include:spf.mailjet.com ?all
+TXT,_dmarc,3600,v=DMARC1; p=none; fo=1; rua=mailto:administrator@boozang.com; ruf=mailto:administrator@boozang.com
+A,ai,3600,54.39.176.59
+A,api,3600,54.39.184.105
+A,be,3600,47.93.0.182
+A,beta,3600,192.34.79.143
+A,bld1be,3600,66.70.186.2
+A,cdn,3600,66.70.186.2
+A,center,3600,66.70.186.2
+A,ci,3600,66.70.186.2
+A,claude,3600,51.79.26.192
+A,cn,3600,47.93.0.182
+A,dashboard,3600,66.70.186.2
+A,db-be,3600,54.39.178.1
+A,db-de,3600,51.89.119.1
+A,db1be2,3600,54.39.178.1
+A,db1bh,3600,54.39.180.134
+A,db1de,3600,51.89.119.1
+A,db1fr,3600,141.95.74.125
+A,docs,3600,54.39.184.105
+A,docs-old,3600,54.39.184.105
+A,eu,3600,54.37.78.127
+A,gitlab,3600,54.39.59.60
+A,jenkins,3600,66.70.186.2
+TXT,k1._domainkey.mg,3600,k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDUvw0p+4DhG51jwGHtJ17vXp1/zal6selSJDY4/8IV7ALSXWzrHNNyBVYOA0KRRyrqXJkR8O/1G2lrkdr7igzGex39Vo2a87XH9LrbZbo+LLSc1khNss0INF8hmxRp5aM35LKYOrVpu/dchu1LDHIxqsUqjFqJ6OaUDEtljeyv9QIDAQAB
+TXT,m,3600,54a3f80836ca9f3b7710d49a95de2a6a
+TXT,mailjet._domainkey,3600,k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCy0KgbFtSQG5lMwiKBhpKcK6lSgFWVCSlaCV6v4s7npBYev75WOYYrjcrl/KUzG/JA7RtM0Z2d/2GgggrP+yEV+D08X0GGDcUpaRrurkjQwiDlfHn8alEz0kc0Il3wEFucClti6sCy2i/Si2mECwuPyYSGtPT+awyDsiTVmqB8RwIDAQAB
+A,manager,3600,66.70.186.2
+A,math,3600,185.189.48.15
+A,mgmt1bh,3600,54.39.184.105
+A,mgmtdemo,3600,66.70.186.2
+A,portfolio,3600,54.39.184.105
+A,prd1bh,3600,54.39.176.59
+A,prd1fr,3600,54.37.78.127
+A,shopnx,3600,66.70.186.2
+A,smoothies,3600,66.70.186.2
+A,staging-bh,3600,54.39.182.226
+A,stg1be,3600,54.39.59.6
+A,stg1bh,3600,54.39.182.226
+A,test,3600,66.70.186.2
+A,testmail,3600,54.39.182.226
+MX,testmail,3600,testmail.boozang.com
+A,theinternet,3600,66.70.186.2
+A,thelab,3600,54.39.184.105
+A,themanager,3600,66.70.186.2
+A,theshop,3600,66.70.186.2
+A,tutorials,3600,66.70.186.2
+A,www,3600,54.39.184.105

@@ -130,6 +130,13 @@ For deployment issues or questions, refer to:
 - Before any `git push`, verify the active gh account: `gh auth status 2>&1 | grep 'Active account: true' -B3 | head -1`
 - If the active account is not `ljunggren`, run `gh auth switch --user ljunggren` before pushing.
 
+## Cloudflare
+
+- **Token profile:** `boozang` (Keychain item `cloudflare-api-token-boozang`, zone boozang.com only)
+- `CLOUDFLARE_API_TOKEN` is not exported by default. Prefix Cloudflare commands with the `cf` helper from `~/.bash_profile`:
+  `cf boozang ./scripts/dns-manage.sh list`
+- Never use `cf codeandmotion` from this repo.
+
 ## Escalation Levels
 
 - **L0 — Autonomous:** Reading files, checking inventory structure, reviewing playbook syntax. Just do it.
