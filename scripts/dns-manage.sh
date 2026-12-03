@@ -9,8 +9,14 @@
 #   dns-manage.sh delete <name>               Delete record (with confirmation)
 #   dns-manage.sh export                      Export all records as CSV
 #
-# Requires: CLOUDFLARE_API_TOKEN env var
-#           (Create at: dash.cloudflare.com -> My Profile -> API Tokens)
+# Requires: CLOUDFLARE_API_TOKEN env var.
+#           The token lives in Keychain, not in a shell profile. Run this
+#           script through the `cf` helper defined in ~/.bash_profile, which
+#           loads it for the duration of the command:
+#
+#             cf boozang ./scripts/dns-manage.sh list
+#
+#           Use the `boozang` profile from this repo. Never `cf codeandmotion`.
 
 set -euo pipefail
 
@@ -20,7 +26,8 @@ DOMAIN="boozang.com"
 
 if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
   echo "Error: CLOUDFLARE_API_TOKEN not set"
-  echo "Export it or add to ~/.bashrc: export CLOUDFLARE_API_TOKEN=your-token"
+  echo "Run this script through the cf helper so the token stays in Keychain:"
+  echo "  cf boozang $0 ${*:-list}"
   exit 1
 fi
 
@@ -184,6 +191,7 @@ case "${1:-}" in
     echo "  $0 update staging-bh 5.6.7.8"
     echo "  $0 delete oldserver"
     echo ""
-    echo "Requires: CLOUDFLARE_API_TOKEN environment variable"
+    echo "Requires: CLOUDFLARE_API_TOKEN - supplied by the cf helper:"
+    echo "  cf boozang $0 list"
     ;;
 esac
