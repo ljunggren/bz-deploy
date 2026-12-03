@@ -1,1 +1,13 @@
+# macOS
+.DS_Store
+
+# Tool caches and generated output
+.indxr-cache/
+.playwright-mcp/
+INDEX.md
+
+# Ansible
+*.retry
+
+# Fetched MongoDB dumps (backup-fetch.yml) - large binaries, never commit
 backups/
