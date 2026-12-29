@@ -1,0 +1,40 @@
+# {{ site_domain }}: managed by bz-deploy (roles/static-site). Edits here are overwritten.
+server {
+    listen 80;
+    server_name {{ site_domain }};
+
+    # Let's Encrypt renewals answer here.
+    location /.well-known/acme-challenge/ {
+        root {{ site_root }};
+    }
+{% if site_has_cert %}
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl http2;
+    server_name {{ site_domain }};
+
+    ssl_certificate /etc/letsencrypt/live/{{ site_domain }}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/{{ site_domain }}/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+{% endif %}
+
+    root {{ site_root }};
+    index index.html;
+
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location /downloads/ {
+        add_header Content-Disposition attachment;
+        add_header X-Content-Type-Options nosniff always;
+    }
+}

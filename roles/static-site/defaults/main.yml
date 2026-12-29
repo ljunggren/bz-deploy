@@ -1,0 +1,8 @@
+# A static site on its own subdomain: nginx serves files from site_root, over HTTPS
+# with a Let's Encrypt certificate. Set site_domain, site_name and site_files.
+site_domain: ""            # e.g. doer.boozang.com
+site_name: ""              # nginx site file name, e.g. doer
+site_root: "/var/www/{{ site_name }}"
+site_files: ""             # local folder whose contents are copied to site_root (ends in /)
+site_extra_files: []       # [{ src: local file, dest: path under site_root }]
+certbot_email: administrator@boozang.com

@@ -1,0 +1,17 @@
+# doer.boozang.com: the Doer extension's home page, privacy policy and download.
+# Run with scripts/doer-site-deploy.sh, which builds the zip first.
+#   doer_repo: path to a checkout of github.com/lwshome/doer (default ../doer)
+- name: Deploy doer.boozang.com
+  hosts: management-bh
+  become: yes
+  vars:
+    doer_repo: "{{ playbook_dir }}/../doer"
+    doer_version: "{{ (lookup('file', doer_repo + '/extension/manifest.json') | from_json).version }}"
+    site_domain: doer.boozang.com
+    site_name: doer
+    site_files: "{{ doer_repo }}/site/"
+    site_extra_files:
+      - src: "{{ doer_repo }}/dist/doer-full-{{ doer_version }}.zip"
+        dest: "downloads/doer-full-{{ doer_version }}.zip"
+  roles:
+    - static-site

@@ -59,6 +59,7 @@ Traffic servers run the main Boozang application (Node.js + Express).
 - **Boozang Lab** (thelab.boozang.com)
 - **Portfolio site** (portfolio.boozang.com)
 - **Documentation** (docs.boozang.com)
+- **Doer** (doer.boozang.com): static site for the Doer Chrome extension, from `doer-site.yml` / `scripts/doer-site-deploy.sh` (role `static-site`), files in `/var/www/doer`
 
 ---
 
@@ -104,6 +105,7 @@ All scripts are in the `scripts/` directory.
 | `scripts/staging-nodejs-rollback.sh` | Node.js rollback (staging) | staging-bh |
 | `scripts/production-fr-nodejs-rollback.sh` | Node.js rollback (eu) | production-fr |
 | `scripts/production-bh-nodejs-rollback.sh` | Node.js rollback (ai) | production-bh |
+| `scripts/doer-site-deploy.sh` | Deploy doer.boozang.com (builds ../doer first) | management-bh |
 | `scripts/healthcheck-all.sh` | Full system healthcheck | all |
 
 ---

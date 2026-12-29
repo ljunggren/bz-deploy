@@ -1,0 +1,104 @@
+- name: Check the site's settings
+  ansible.builtin.assert:
+    that:
+      - site_domain | length > 0
+      - site_name | length > 0
+      - site_files | length > 0
+
+- name: Create the site folder
+  ansible.builtin.file:
+    path: "{{ site_root }}"
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: "0755"
+
+- name: Copy the site's files
+  ansible.builtin.copy:
+    src: "{{ site_files }}"
+    dest: "{{ site_root }}/"
+    owner: www-data
+    group: www-data
+    mode: "0644"
+    directory_mode: "0755"
+
+- name: Create the folders for extra files
+  ansible.builtin.file:
+    path: "{{ site_root }}/{{ item.dest | dirname }}"
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: "0755"
+  loop: "{{ site_extra_files }}"
+  when: item.dest | dirname | length > 0
+
+- name: Copy extra files (downloads)
+  ansible.builtin.copy:
+    src: "{{ item.src }}"
+    dest: "{{ site_root }}/{{ item.dest }}"
+    owner: www-data
+    group: www-data
+    mode: "0644"
+    directory_mode: "0755"
+  loop: "{{ site_extra_files }}"
+
+- name: See whether the certificate exists
+  ansible.builtin.stat:
+    path: "/etc/letsencrypt/live/{{ site_domain }}/fullchain.pem"
+  register: site_cert
+
+- name: Write the nginx site
+  ansible.builtin.template:
+    src: static-site.conf.j2
+    dest: "/etc/nginx/sites-available/{{ site_name }}"
+    mode: "0644"
+  vars:
+    site_has_cert: "{{ site_cert.stat.exists }}"
+  notify: Reload nginx
+
+- name: Enable the nginx site
+  ansible.builtin.file:
+    src: "/etc/nginx/sites-available/{{ site_name }}"
+    dest: "/etc/nginx/sites-enabled/{{ site_name }}"
+    state: link
+  notify: Reload nginx
+
+- name: Check the nginx configuration
+  ansible.builtin.command: nginx -t
+  changed_when: false
+
+- name: Reload nginx now, so the certificate can be requested
+  ansible.builtin.meta: flush_handlers
+
+- name: Get the certificate (first run only)
+  when: not site_cert.stat.exists
+  block:
+    - name: Request a Let's Encrypt certificate
+      ansible.builtin.command: >
+        certbot certonly --webroot -w {{ site_root }} -d {{ site_domain }}
+        --non-interactive --agree-tos -m {{ certbot_email }}
+      args:
+        creates: "/etc/letsencrypt/live/{{ site_domain }}/fullchain.pem"
+
+    - name: Reload nginx after a renewal
+      ansible.builtin.copy:
+        dest: /etc/letsencrypt/renewal-hooks/deploy/reload-nginx.sh
+        content: "#!/bin/sh\nsystemctl reload nginx\n"
+        mode: "0755"
+
+    - name: Write the nginx site with HTTPS
+      ansible.builtin.template:
+        src: static-site.conf.j2
+        dest: "/etc/nginx/sites-available/{{ site_name }}"
+        mode: "0644"
+      vars:
+        site_has_cert: true
+
+    - name: Check the nginx configuration with HTTPS
+      ansible.builtin.command: nginx -t
+      changed_when: false
+
+    - name: Reload nginx with HTTPS
+      ansible.builtin.systemd:
+        name: nginx
+        state: reloaded
