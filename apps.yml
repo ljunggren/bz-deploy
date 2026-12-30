@@ -6,7 +6,6 @@
     directory: /var/www/examples
     git_repos:
       - { repo: 'https://github.com/karinlj/boozang-thelab', name: 'thelab'}
-      - { repo: 'https://github.com/karinlj/my-portfolio-new', name: 'portfolio'}
       # - { repo: 'https://github.com/ljunggren/bz-api', name: 'api'}
       - { repo: 'https://github.com/ljunggren/bz-docs', name: 'docs'}
 

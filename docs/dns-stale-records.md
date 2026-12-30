@@ -10,7 +10,7 @@ Date: 2026-03-26
 
 | IP | Status | Hosts using it |
 |---|---|---|
-| 54.39.184.105 | ACTIVE - mgmt1bh | @, api, docs, docs-old, mgmt1bh, portfolio, thelab, www |
+| 54.39.184.105 | ACTIVE - mgmt1bh | @, api, docs, docs-old, mgmt1bh, thelab, www |
 | 54.39.176.59 | ACTIVE - prd1bh (ai) | ai, prd1bh |
 | 54.37.78.127 | ACTIVE - prd1fr (eu) | eu, prd1fr |
 | 54.39.182.226 | ACTIVE - staging-bh | staging-bh, stg1bh, testmail |

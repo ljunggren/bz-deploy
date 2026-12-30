@@ -57,7 +57,6 @@ Traffic servers run the main Boozang application (Node.js + Express).
 
 ### Applications
 - **Boozang Lab** (thelab.boozang.com)
-- **Portfolio site** (portfolio.boozang.com)
 - **Documentation** (docs.boozang.com)
 - **Doer** (doer.boozang.com): static site for the Doer Chrome extension, from `doer-site.yml` / `scripts/doer-site-deploy.sh` (role `static-site`), files in `/var/www/doer`
 
